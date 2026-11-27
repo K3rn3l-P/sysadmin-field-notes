@@ -31,7 +31,7 @@ during a restore, a reinstall, or when re-applying a fix that was already solved
 | **System & disks** | [Automatic swap for VMs](linux/create-swap/README.md) | Script + Proxmox/Linux guide |
 | | [Hardware and disk commands](linux/disk-info-hw/README.md) | CPU, RAM, disks, buses, SMART |
 | | [Disk usage analysis (ncdu)](linux/ncdu-disk-usage/README.md) | Interactive usage |
-| | [Disk cleanup on Arch Linux](linux/arch-cleanup/README.md) | Caches, journal, core dumps, mise, Docker, Flatpak + dry-run-first script |
+| | [Disk analysis and cleanup on Arch Linux](linux/arch-cleanup/README.md) | Read-only disk report, then cache/journal/core dump/mise/Docker/Flatpak cleanup + dry-run-first scripts |
 | | [Temperature and hardware sensors](linux/sensors-hw/README.md) | `lm-sensors` + monitor script + boot/hang logging |
 | **Docker** | [Deep Docker cleanup](linux/docker-clean/README.md) | Cache, images, volumes |
 | **Network** | [Samba share](linux/samba-share/README.md) | LAN share setup + ⚠️ how to wire it into Proxmox without CIFS-to-self |
@@ -47,7 +47,7 @@ during a restore, a reinstall, or when re-applying a fix that was already solved
 ```
 sysadmin-field-notes/
 ├── linux/
-│   ├── arch-cleanup/                    📄 guide + 🔧 arch-cleanup.sh
+│   ├── arch-cleanup/                    📄 guide + 🔧 disk-report.sh, arch-cleanup.sh
 │   ├── create-swap/                     📄 guide + 🔧 create_swap.sh
 │   ├── disk-info-hw/                    📄 guide
 │   ├── docker-clean/                    📄 guide
