@@ -102,7 +102,7 @@ function enable_nvidia_pin_block() {
   fi
 }
 
-# shellcheck disable=SC2317 # only called indirectly, from the EXIT trap below
+# shellcheck disable=SC2317,SC2329 # only called indirectly, from the EXIT trap below
 function restore_nvidia_apt_timers() {
   if [ "$APT_TIMERS_DISABLED" -eq 1 ] && command -v systemctl >/dev/null 2>&1; then
     for unit in "${APT_TIMER_UNITS[@]}"; do
