@@ -31,6 +31,7 @@ during a restore, a reinstall, or when re-applying a fix that was already solved
 | **System & disks** | [Automatic swap for VMs](linux/create-swap/README.md) | Script + Proxmox/Linux guide |
 | | [Hardware and disk commands](linux/disk-info-hw/README.md) | CPU, RAM, disks, buses, SMART |
 | | [Disk usage analysis (ncdu)](linux/ncdu-disk-usage/README.md) | Interactive usage |
+| | [NTFS disk not mounting after a power loss](linux/ntfs-dirty-mount-fix/README.md) | Dirty flag, `ntfsfix -d`, read-only mount ⚠️ `ntfsfix` is in `ntfsprogs` on Arch |
 | | [Disk analysis and cleanup on Arch Linux](linux/arch-cleanup/README.md) | Read-only disk report, then cache/journal/core dump/mise/Docker/Flatpak cleanup + dry-run-first scripts |
 | | [Temperature and hardware sensors](linux/sensors-hw/README.md) | `lm-sensors` + monitor script + boot/hang logging |
 | **Docker** | [Deep Docker cleanup](linux/docker-clean/README.md) | Cache, images, volumes |
@@ -57,6 +58,7 @@ sysadmin-field-notes/
 │   ├── gpu-nvidia-update/               📄 guide + 🔧 nvidia_safe_upgrade.sh, nvidia_safe_upgrade_auto.sh
 │   ├── gpu-tools/                       📄 guide + 🔧 gpu-vram-by-container.sh
 │   ├── ncdu-disk-usage/                 📄 guide
+│   ├── ntfs-dirty-mount-fix/            📄 guide
 │   ├── raspberry/
 │   │   ├── openmediavault/              📄 guide + 🔧 backup_script.sh
 │   │   └── ser2net-zigbee-bridge/       📄 guide + 🔧 prepare-pi-card.sh, harden-pi-bridge.sh
