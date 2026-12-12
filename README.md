@@ -33,6 +33,7 @@ during a restore, a reinstall, or when re-applying a fix that was already solved
 | | [Disk usage analysis (ncdu)](linux/ncdu-disk-usage/README.md) | Interactive usage |
 | | [NTFS disk not mounting after a power loss](linux/ntfs-dirty-mount-fix/README.md) | Dirty flag, `ntfsfix -d`, read-only mount ⚠️ `ntfsfix` is in `ntfsprogs` on Arch |
 | | [Disk analysis and cleanup on Arch Linux](linux/arch-cleanup/README.md) | Read-only disk report, then cache/journal/core dump/mise/Docker/Flatpak cleanup + dry-run-first scripts |
+| | [SSD TRIM check and fix](linux/ssd-trim/README.md) | Finds SSDs that never get TRIM (LUKS without `allow-discards`, timer off) and fixes them + script ⚠️ apps freezing while they open |
 | | [Temperature and hardware sensors](linux/sensors-hw/README.md) | `lm-sensors` + monitor script + boot/hang logging |
 | **Docker** | [Deep Docker cleanup](linux/docker-clean/README.md) | Cache, images, volumes |
 | **Network** | [Samba share](linux/samba-share/README.md) | LAN share setup + ⚠️ how to wire it into Proxmox without CIFS-to-self |
@@ -72,7 +73,8 @@ sysadmin-field-notes/
 │   │   ├── proxmox-backup-restore/      📄 guide
 │   │   └── strutturazione-dischi/       📄 guide
 │   ├── samba-share/                     📄 guide
-│   └── sensors-hw/                      📄 guide + 🔧 monitor-cpu-temp.sh
+│   ├── sensors-hw/                      📄 guide + 🔧 monitor-cpu-temp.sh
+│   └── ssd-trim/                        📄 guide + 🔧 ssd-trim.sh
 └── windows/
     ├── chocolatey/                      📄 guide + 🔧 upgrade-choco-packages.ps1
     └── rdp-change-port/                 📄 guide + 🔧 change-rdp-port.bat + ⚙️ no-rdp-lock.reg
