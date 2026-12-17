@@ -25,7 +25,9 @@ chmod +x vps-cpu-check.sh
 ./vps-cpu-check.sh /tmp/ovh-vps2.txt
 ```
 
-Without the script, the same check as a single paste:
+Without the script, the same check as a single paste. It spans three lines on purpose: the Python loop needs
+its line breaks. Send it as a file or a code block, since a chat that joins the lines breaks it with a
+`SyntaxError`:
 
 ```bash
 { date; lscpu | grep -E "Model name|^CPU\(s\)|MHz|Hypervisor"; grep -o -w -E "avx512f|avx2|amx_tile|sha_ni" /proc/cpuinfo | sort -u | tr '\n' ' '; echo; nproc; free -h | head -2; vmstat 1 5; python3 -c "import time;t=time.perf_counter();s=0
