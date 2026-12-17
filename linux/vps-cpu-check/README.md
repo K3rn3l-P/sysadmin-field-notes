@@ -19,7 +19,12 @@ It is read-only: no root, installs nothing, sends nothing anywhere. It takes abo
   default on Ubuntu and Debian
 - Run it when the VPS is quiet: a busy service on the same VPS slows the speed test down
 
+Download it straight on the VPS (`wget` and `curl` both ship with Ubuntu Server), read it, then run it:
+
 ```bash
+wget https://raw.githubusercontent.com/K3rn3l-P/sysadmin-field-notes/main/linux/vps-cpu-check/vps-cpu-check.sh
+# or: curl -fLO https://raw.githubusercontent.com/K3rn3l-P/sysadmin-field-notes/main/linux/vps-cpu-check/vps-cpu-check.sh
+less vps-cpu-check.sh
 chmod +x vps-cpu-check.sh
 ./vps-cpu-check.sh                  # writes ~/vps-check.txt
 ./vps-cpu-check.sh /tmp/ovh-vps2.txt
