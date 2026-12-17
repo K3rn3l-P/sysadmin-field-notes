@@ -9,7 +9,7 @@ core is what matters, and it can differ a lot between providers at the same pric
 
 `vps-cpu-check.sh` writes into one text file everything needed to compare VPSs: CPU as seen by the
 guest, CPU flags that reveal newer hardware, cores, RAM, CPU time stolen by neighbours and a
-single-core speed test. Run it on each VPS (or ask a friend who has one) and compare the files.
+single-core speed test. Run it on each VPS you want to compare and compare the files.
 
 It is read-only: no root, installs nothing, sends nothing anywhere. It takes about 25 seconds.
 
