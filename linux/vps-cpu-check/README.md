@@ -41,14 +41,7 @@ print('python', round(time.perf_counter()-t,2),'s')"; } > ~/vps-check.txt 2>&1; 
 | CPU flags | `avx512f`: Intel Skylake-SP or newer, AMD Zen 4 or newer. `amx_tile`: Intel Sapphire Rapids or newer. `sha_ni`: AMD Zen, Intel Ice Lake or newer. Only `avx2`: Haswell to Cascade Lake class, or flags hidden by the masked model. None: Ivy Bridge or older |
 | Cores and memory | What the plan promises |
 | CPU use over 5 s | `st` column: percent of time other guests take from you. Steadily above a few percent means an oversold host |
-| Single-core speed | Seconds for a fixed Python loop, best of 3. Lower is faster |
-
-Reference results for the speed test:
-
-| Machine | Best of 3 |
-|---|---|
-| AMD Ryzen 7 2700X (desktop, 2018) | 4.9 s |
-| Intel Xeon E5-2650 v2 VM on Proxmox (2013), host model passed through | 6.5 s |
+| Single-core speed | Seconds for a fixed Python loop, best of 3. Lower is faster; compare it only with the same script run on other machines |
 
 The loop says which core is faster, not by how much a real workload changes: measure the real
 service before choosing. A masked model name hides some flags too, so the flags only prove newer
