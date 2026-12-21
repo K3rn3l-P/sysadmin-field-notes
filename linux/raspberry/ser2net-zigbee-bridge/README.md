@@ -353,6 +353,59 @@ already handles, at the cost of a guaranteed outage.
 
 **No unattended full upgrades.** See point 4.
 
+## 8. When the Wi-Fi drops and never comes back
+
+The failure looks like this: the Zigbee entities go `unavailable` for days, the router lists the Pi
+as disconnected, yet the Pi is running the whole time (its daily timers keep firing). A short
+outage of the access point is enough to start it: every other client reconnects, the Pi does not.
+
+Nothing in section 7 catches it. NetworkManager already retries forever (check
+`nmcli -g connection.autoconnect-retries connection show <name>`: `0` means forever) and keeps
+failing, the hardware watchdog only fires on a kernel hang, and the ser2net check only looks at
+the adapter and the port. The likely cause is the `brcmfmac` Wi-Fi chip getting stuck, helped by
+power saving, which is on by default (`brcmf_cfg80211_set_power_mgmt: power save enabled` in
+`journalctl -k`).
+
+[`fix-wifi-dropouts.sh`](fix-wifi-dropouts.sh) applies three things, idempotent and offline:
+
+```bash
+# targets: the default gateway, found on its own, plus any IP given here (e.g. the HA host)
+sudo ./fix-wifi-dropouts.sh <home-assistant-ip>
+```
+
+**1. A journal that survives a reboot.** Without it, the reboot that ends the outage also wipes
+the only record of why it happened. See the troubleshooting entry on logs for the trap.
+
+**2. Wi-Fi power saving off**, on the active connection (`802-11-wireless.powersave 2`). The
+script reconnects once, detached, to apply it.
+
+**3. A link watchdog every minute.** If none of the targets answers a ping through the Wi-Fi
+interface, it counts the minutes and escalates:
+
+| Minutes without a reply | Action |
+|---|---|
+| 3 | radio off and on (`nmcli radio wifi off/on`) |
+| 6 | driver reload (`modprobe -r` the module and its users, then `modprobe`) |
+| 10, 20, 30… | reboot, only if the Pi has been up for at least an hour; otherwise radio off and on |
+
+The one-hour limit keeps it from rebooting in a loop while the access point itself is down. With two
+targets, a reboot of the Home Assistant host does not count as a Wi-Fi failure.
+
+Test the escalation against an address that never answers (`192.0.2.1` is reserved for
+documentation). Run it detached, because the SSH session drops:
+
+```bash
+sudo systemd-run --unit=wifi-watchdog-test /bin/bash -c '
+  systemctl stop wifi-watchdog.timer; rm -f /run/wifi-watchdog.fails
+  for i in 1 2 3 4 5 6; do WIFI_WATCHDOG_TARGETS=192.0.2.1 /usr/local/sbin/wifi-watchdog.sh; done
+  sleep 20; systemctl start wifi-watchdog.timer'
+# a minute later: radio cycle, driver reload, then "network back"
+journalctl -t wifi-watchdog --since -5min
+```
+
+On a Pi Zero W the link came back about 30 seconds after the driver reload, and ZHA kept its TCP
+session. The reboot step is not covered by this test.
+
 ## Troubleshooting
 
 **The Pi boots but never appears on the network.** Almost always trap 1. Power it off, put the card
@@ -368,8 +421,18 @@ facts that do not depend on the clock:
   renames it);
 - `ssh` and `userconf.txt` are gone from the boot partition (they are consumed once).
 
-**No logs survive a power cut.** `/var/log/journal/` exists but stays empty until journald is told
-to keep logs. Set `Storage=persistent` in `/etc/systemd/journald.conf` before you need it.
+**No logs survive a reboot, even with `Storage=persistent`.** Raspberry Pi OS ships
+`/usr/lib/systemd/journald.conf.d/40-rpi-volatile-storage.conf` with `Storage=volatile`, and any
+drop-in beats `/etc/systemd/journald.conf`: setting it there changes nothing, and
+`/var/log/journal/` stays empty. Override it with a drop-in sorted later, as section 8 does:
+
+```bash
+systemd-analyze cat-config systemd/journald.conf | grep -E '^# /|^Storage'   # the last one wins
+journalctl --list-boots                                                       # more than one line: it works
+```
+
+**The Zigbee entities stay `unavailable` for days while the Pi is running.** The Wi-Fi dropped and
+never reconnected. See section 8.
 
 **`Illegal instruction` after installing a package.** Wrong architecture — the `.deb` came from
 Debian rather than Raspbian. See trap 2.
@@ -414,6 +477,9 @@ debugfs -R "ls -l /etc" "lite.img?offset=545259520"
 - [ ] `ser2net-healthcheck.timer` is active
 - [ ] `unattended-upgrades` installed, kernel blacklisted, automatic reboot off
 - [ ] `systemctl show -p RuntimeWatchdogUSec --value` is not `0`
+- [ ] `journalctl --list-boots` shows more than one boot after the first reboot
+- [ ] `journalctl -k | grep 'power save'` ends with `disabled`
+- [ ] `wifi-watchdog.timer` is active, and the escalation test of section 8 ends with "network back"
 - [ ] After a reboot: the radio comes back unblocked, ser2net starts, and the Zigbee entities
       recover without anyone touching them
 
