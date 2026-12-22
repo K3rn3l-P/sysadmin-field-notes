@@ -18,9 +18,9 @@ during a restore, a reinstall, or when re-applying a fix that was already solved
 | **Proxmox VE** | [NVIDIA RTX 2070 passthrough](linux/proxmox/passthrough-nvidia-rtx2070/README.md) | Full guide + vfio diagnostic script |
 | | [e1000e NIC hang fix (82579LM)](linux/proxmox/e1000e-nic-hang-fix/README.md) | Diagnosis + watchdog + network/storage/smartd config |
 | | [NVIDIA fix on the Proxmox host](linux/proxmox/old-proxmox-nvidia-host/README.md) | Driver blacklisting for GPU passthrough |
-| | [Restoring a VM from external backup](linux/proxmox/proxmox-backup-restore/README.md) | Restore over Samba/NFS/SSH |
+| | [Restoring a VM from external backup](linux/proxmox/proxmox-backup-restore/README.md) | Copy over SCP + `qmrestore` |
 | | [Importing an OVF](linux/proxmox/import-ovf-proxmox/README.md) | `qm importovf` |
-| | [Laying out disks](linux/proxmox/strutturazione-dischi/README.md) | LVM, LVM-Thin, Directory (no ZFS) ⚠️ CIFS-to-self warning |
+| | [Laying out disks](linux/proxmox/strutturazione-dischi/README.md) | LVM, LVM-Thin, Directory, ZFS ⚠️ CIFS-to-self warning |
 | | [Resetting a stuck LVM disk](linux/proxmox/disco-lvm-reset/README.md) | Releasing and reusing an LVM disk |
 | | [Email notifications via Postfix/Gmail relay](linux/proxmox/postfix-gmail-relay/README.md) | Why the notifications never arrive + automated script |
 | **GPU / NVIDIA** | [Clean NVIDIA driver install](linux/gpu-nvidia-install-guide/README.md) | Debian 12 / VM / Proxmox |
@@ -32,10 +32,10 @@ during a restore, a reinstall, or when re-applying a fix that was already solved
 | | [Hardware and disk commands](linux/disk-info-hw/README.md) | CPU, RAM, disks, buses, SMART |
 | | [Disk usage analysis (ncdu)](linux/ncdu-disk-usage/README.md) | Interactive usage |
 | | [NTFS disk not mounting after a power loss](linux/ntfs-dirty-mount-fix/README.md) | Dirty flag, `ntfsfix -d`, read-only mount ⚠️ `ntfsfix` is in `ntfsprogs` on Arch |
-| | [Disk analysis and cleanup on Arch Linux](linux/arch-cleanup/README.md) | Read-only disk report, then cache/journal/core dump/mise/Docker/Flatpak cleanup + dry-run-first scripts |
+| | [Disk analysis and cleanup on Arch Linux](linux/arch-cleanup/README.md) | Read-only disk report, then cache/journal/core dump/mise/Docker/Flatpak/Trash cleanup + dry-run-first scripts |
 | | [SSD TRIM check and fix](linux/ssd-trim/README.md) | Finds SSDs that never get TRIM (LUKS without `allow-discards`, timer off) and fixes them + script ⚠️ apps freezing while they open |
-| | [VPS CPU check](linux/vps-cpu-check/README.md) | Real CPU behind a masked VPS model, stolen time, single-core speed to compare providers + script |
-| | [Temperature and hardware sensors](linux/sensors-hw/README.md) | `lm-sensors` + monitor script + boot/hang logging |
+| | [VPS CPU check](linux/vps-cpu-check/README.md) | CPU flags behind a masked VPS model, stolen time, single-core speed to compare providers + script |
+| | [Temperature and hardware sensors](linux/sensors-hw/README.md) | `lm-sensors` + monitor script + boot/hang logs |
 | **Docker** | [Deep Docker cleanup](linux/docker-clean/README.md) | Cache, images, volumes |
 | **Network** | [Samba share](linux/samba-share/README.md) | LAN share setup + ⚠️ how to wire it into Proxmox without CIFS-to-self |
 | | [Dual-uplink LAN routing](linux/dual-uplink-lan-route/README.md) | Fix unreachable LAN subnet when a second uplink (Wi-Fi/hotspot) wins the default route + script |
@@ -47,7 +47,7 @@ during a restore, a reinstall, or when re-applying a fix that was already solved
 
 ## 🌳 Repository layout
 
-```
+```text
 sysadmin-field-notes/
 ├── linux/
 │   ├── arch-cleanup/                    📄 guide + 🔧 disk-report.sh, arch-cleanup.sh
@@ -88,14 +88,13 @@ sysadmin-field-notes/
 
 ## ✍️ Conventions
 
-- One folder per topic, under `linux/<category>/` or `linux/proxmox/<topic>/`.
-- Each folder has a `README.md` covering: purpose, prerequisites, steps with command blocks,
-  troubleshooting (where relevant), a final checklist, and sources.
-- Scripts need to be made executable before use: `chmod +x script-name.sh`.
+- One folder per topic, under `linux/`, `linux/proxmox/`, `linux/raspberry/` or `windows/`.
+- Each folder has a `README.md`: the guide for its topic, with command blocks.
+- `.sh` scripts need to be made executable before use: `chmod +x script-name.sh`.
 - When adding a guide: create the folder, write its `README.md`, then **update the quick index
   table and the tree above** — that's the only thing that has to be kept in sync by hand.
 
-Host addresses in these guides are placeholders (`10.0.0.10`, `10.0.0.20`, `10.0.0.30`), not real ones.
+Host addresses in these guides and scripts are examples: replace them with your own.
 
 ---
 

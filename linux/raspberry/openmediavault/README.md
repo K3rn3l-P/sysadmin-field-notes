@@ -307,7 +307,7 @@ lsblk -d
   - SD=mmcblk0) 
 - and driver_backup ex:
   - drive_backup=/srv/dev-disk-by-uuid-xxxxxxxxxx) 
-- in backup_script file [#variables](https://github.com/K3rn3l-P/Wis-Lix_Tools/blob/2291fe6433f5574b67a2847ab9b775e271094c03/Raspberry/OMV/backup_script.sh#L18)
+- in backup_script file [#variables](backup_script.sh#L19)
 
 ```sh
 SD=mmcblk0
