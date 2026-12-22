@@ -165,14 +165,14 @@ ls -ltr
 sudo chmod 777 "file" [Es: openmediavault-0dxxx-xxxx-xxxx  (NO!! .PUB!!!)]
 ```
 
-**nel CMD (prompt dei comandi)**
+**in the CMD (command prompt)**
 
 ```sh
 cd Desktop
 scp pi@"ip_raspberry":/etc/ssh/"file" . [Es: scp pi@10.0.0.30:/etc/ssh/openmediavault-0dxxx-xxxx-xxxx .] !!ATTENTION TO .!!!
 ```
 
-**Su Putty**
+**In Putty**
 
 ```sh
 sudo chmod 600 "file" [Es: openmediavault-0dxxx-xxxx-xxxx  (NO!! .PUB!!!)]
