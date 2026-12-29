@@ -40,6 +40,7 @@ during a restore, a reinstall, or when re-applying a fix that was already solved
 | **Network** | [Samba share](linux/samba-share/README.md) | LAN share setup + ⚠️ how to wire it into Proxmox without CIFS-to-self |
 | | [Dual-uplink LAN routing](linux/dual-uplink-lan-route/README.md) | Fix unreachable LAN subnet when a second uplink (Wi-Fi/hotspot) wins the default route + script |
 | | [Dual-uplink DNS routing](linux/dual-uplink-dns-routing/README.md) | Fix a split-horizon LAN domain not resolving when a second uplink's resolver answers instead + script |
+| **Self-hosted services** | [Mandatory email 2FA in Vaultwarden](linux/vaultwarden-email-2fa/README.md) | Database triggers that give every sign-up email 2FA and put it back if removed, Docker or Home Assistant + script ⚠️ check it after updates |
 | **Windows** | [Chocolatey](windows/chocolatey/README.md) | Package manager install + bulk upgrade script |
 | | [RDP hardening and port change](windows/rdp-change-port/README.md) | Remote Desktop setup, registry tweak, moving off port 3389 |
 
@@ -76,6 +77,7 @@ sysadmin-field-notes/
 │   ├── samba-share/                     📄 guide
 │   ├── sensors-hw/                      📄 guide + 🔧 monitor-cpu-temp.sh
 │   ├── ssd-trim/                        📄 guide + 🔧 ssd-trim.sh
+│   ├── vaultwarden-email-2fa/           📄 guide + 🔧 vaultwarden-email-2fa.sh
 │   └── vps-cpu-check/                   📄 guide + 🔧 vps-cpu-check.sh
 └── windows/
     ├── chocolatey/                      📄 guide + 🔧 upgrade-choco-packages.ps1
